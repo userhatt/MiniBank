@@ -1,6 +1,7 @@
 package org.example;
 
 import java.util.HashMap;
+import java.util.InputMismatchException;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -37,8 +38,23 @@ public class Bank {
         }
 
         System.out.print("Enter deposit amount: ");
-        int amountPrint = sc.nextInt();
-        sc.nextLine();
+
+
+        int amountPrint;
+
+        try{
+            amountPrint = sc.nextInt();
+            sc.nextLine();
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input!");
+            sc.nextLine();
+            return;
+        }
+
+        if (amountPrint > Integer.MAX_VALUE - users.get(namePrint)) {
+            System.out.println("Balance limit exceeded!");
+            return;
+        }
 
         if (!(amountPrint > 0)) {
             System.out.println("amount <= 0");
@@ -60,9 +76,17 @@ public class Bank {
             return;
         }
 
+
+        int amountPrint;
         System.out.print("Enter withdrawal amount: ");
-        int amountPrint = sc.nextInt();
-        sc.nextLine();
+        try{
+            amountPrint = sc.nextInt();
+            sc.nextLine();
+        } catch (InputMismatchException e){
+            System.out.println("Invalid input!");
+            sc.nextLine();
+            return;
+        }
 
         if (amountPrint > users.get(namePrint)) {
             System.out.println("Insufficient funds!");
@@ -101,8 +125,23 @@ public class Bank {
             return;
         }
         System.out.print("Enter transfer amount: ");
-        int amountPrint = sc.nextInt();
-        sc.nextLine();
+        int amountPrint;
+
+        try{
+            amountPrint = sc.nextInt();
+            sc.nextLine();
+        }
+        catch (InputMismatchException e){
+            System.out.println("Invalid input!");
+            sc.nextLine();
+            return;
+        }
+
+        if (amountPrint > Integer.MAX_VALUE - users.get(namePrint2)) {
+            System.out.println("Balance limit exceeded!");
+            return;
+        }
+
 
         if (amountPrint <= 0){
             System.out.println("Amount < 0");

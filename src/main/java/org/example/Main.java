@@ -3,6 +3,7 @@ package org.example;
 import java.util.HashMap;
 import java.util.Scanner;
 import java.util.Locale;
+import java.util.InputMismatchException;
 
 public class Main {
     public static void main(String[] args) {
@@ -17,8 +18,14 @@ public class Main {
             Menu.printMenu();
 
             System.out.print("Select an option: ");
-            selectOption = sc.nextInt();
-            sc.nextLine();
+            try {
+                selectOption = sc.nextInt();
+                sc.nextLine();
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input!");
+                sc.nextLine();
+                continue;
+            }
 
             switch (selectOption) {
                 case 1 -> Bank.createAccount(users, sc);
