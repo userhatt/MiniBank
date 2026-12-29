@@ -1,12 +1,14 @@
 package org.example;
 
-import java.util.HashMap;
-import java.util.InputMismatchException;
-import java.util.Locale;
-import java.util.Scanner;
+import java.util.*;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Bank {
     public static void createAccount(HashMap<String, Integer>users, Scanner sc){
+
+
 
         System.out.println("You choose create an account");
         System.out.print("Creat an username: ");
@@ -26,10 +28,20 @@ public class Bank {
         users.put(namePrint, 0);
         System.out.println("Account successfully created!");
         System.out.println("Your balance: " + users.get(namePrint) + "EUR");
+
     }
 
 
-    public static void depositMoney(HashMap<String,Integer>users, Scanner sc){
+    public static String getCurrentDateTime() {
+        LocalDateTime now = LocalDateTime.now();
+
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss");
+
+        return now.format(formatter);
+    }
+
+    public static void depositMoney(HashMap<String,Integer>users, Scanner sc, ArrayList<String> transactions){
         System.out.print("Username : ");
         String namePrint = sc.nextLine().toLowerCase(Locale.ROOT);
         if (users.containsKey(namePrint) == false) {
@@ -64,9 +76,12 @@ public class Bank {
         users.put(namePrint, users.get(namePrint) + amountPrint);
         System.out.println("Deposit successful!\n" +
                 "Your balance: " + users.get(namePrint) + "EUR");
+
+        transactions.add("[" + getCurrentDateTime() + "] " +  namePrint + " deposited " + amountPrint +" EUR");
+
     }
 
-    public static void withdrawMoney(HashMap<String,Integer> users , Scanner sc){
+    public static void withdrawMoney(HashMap<String,Integer> users , Scanner sc, ArrayList<String> transactions){
 
         System.out.print("Username : ");
         String namePrint = sc.nextLine().toLowerCase(Locale.ROOT);
@@ -101,10 +116,12 @@ public class Bank {
         users.put(namePrint, users.get(namePrint) - amountPrint);
         System.out.println("Withdrawal successful!\n" +
                 "Your balance: " + users.get(namePrint) + "EUR");
+
+        transactions.add("[" + getCurrentDateTime() + "] " + namePrint + " withdrew " + amountPrint +" EUR");
     }
 
 
-    public static void transferMoney(HashMap<String, Integer> users, Scanner sc){
+    public static void transferMoney(HashMap<String, Integer> users, Scanner sc, ArrayList<String> transactions){
         System.out.print("Enter sender: ");
         String namePrint = sc.nextLine().toLowerCase(Locale.ROOT);
 
@@ -158,6 +175,8 @@ public class Bank {
         System.out.println("Transfer successful!");
         System.out.println("Sender balance: " + users.get(namePrint) + "EUR");
         System.out.println("Resipient balance: " + users.get(namePrint2) + "EUR");
+
+        transactions.add("[" + getCurrentDateTime() + "] " + namePrint + " sent " + amountPrint + " EUR to " +  namePrint2);
     }
 
     public static void checkBalance(HashMap<String, Integer> users, Scanner sc){
@@ -178,6 +197,41 @@ public class Bank {
             System.out.println(allAccounts + ": " + users.get(allAccounts) + "EUR");
         }
     }
+
+
+    public static void showTransactionHistory(ArrayList<String> transactions) {
+        if (transactions.isEmpty() == true){
+            System.out.println("No transactions found!");
+            return;
+        }
+        for (String t : transactions){
+            System.out.println(t);
+        }
+    }
+
+    public static void showUserTransactions(HashMap<String,Integer> users, Scanner sc, ArrayList<String> transactions){
+        System.out.print("Username: ");
+        String namePrint = sc.nextLine().toLowerCase(Locale.ROOT);
+        if (!users.containsKey(namePrint)){
+            System.out.println("User non c'e");
+            return;
+        }
+        int n = 0;
+        for(String t : transactions) {
+            String operation= t.substring(t.indexOf("] ") + 2);
+            if ((operation.startsWith(namePrint + " ")) || t.endsWith(" to " + namePrint)) {
+                n++;
+                System.out.println(t);
+            }
+        }
+
+        if (n == 0) {
+            System.out.println("No transactions found!");
+            return;
+        }
+    }
+
+
 }
 
 

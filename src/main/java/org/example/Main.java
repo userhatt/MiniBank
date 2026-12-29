@@ -1,14 +1,12 @@
 package org.example;
 
-import java.util.HashMap;
-import java.util.Scanner;
-import java.util.Locale;
-import java.util.InputMismatchException;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
 
         HashMap<String,Integer> users = new HashMap<>();
+        ArrayList<String> transactions = new ArrayList<>();
 
         System.out.println("Welcome to MiniBank");
         Scanner sc = new Scanner(System.in);
@@ -29,11 +27,13 @@ public class Main {
 
             switch (selectOption) {
                 case 1 -> Bank.createAccount(users, sc);
-                case 2 -> Bank.depositMoney(users, sc);
-                case 3 -> Bank.withdrawMoney(users, sc);
-                case 4 -> Bank.transferMoney(users, sc);
+                case 2 -> Bank.depositMoney(users, sc, transactions);
+                case 3 -> Bank.withdrawMoney(users, sc,transactions);
+                case 4 -> Bank.transferMoney(users, sc,transactions);
                 case 5 -> Bank.checkBalance(users, sc);
                 case 6 -> Bank.showAllAccounts(users);
+                case 7 -> Bank.showTransactionHistory(transactions);
+                case 8 -> Bank.showUserTransactions(users,sc,transactions);
                 case 0 -> System.out.println("Menu closed");
                 default -> System.out.println("Invalid option!");
             }

@@ -8,6 +8,8 @@ public class Menu {
                 "4. Transfer money\n" +
                 "5. Check balance\n" +
                 "6. Show all accounts\n" +
+                "7. Transaction history \n" +
+                "8. User transaction history \n" +
                 "0. Exit");
     }
 }
